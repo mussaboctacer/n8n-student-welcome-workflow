@@ -1,0 +1,210 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "registration",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "4c8a1ae6-42d0-4365-a637-8015cf10c0c0",
+      "name": "Webhook",
+      "webhookId": "e12cd053-fab3-4044-892b-6d57166066d6"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1hduaO1MSTFdiRM7873-5ra5QPDdS8HgLiUXxJk1yVNw",
+          "mode": "list",
+          "cachedResultName": "student form submission",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hduaO1MSTFdiRM7873-5ra5QPDdS8HgLiUXxJk1yVNw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hduaO1MSTFdiRM7873-5ra5QPDdS8HgLiUXxJk1yVNw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name ": "={{ $json.name }}",
+            "email": "={{ $json.email }}",
+            "phone ": "={{ $json.phone }}",
+            "city": "={{ $json.city }}",
+            "course ": "={{ $json.course }}",
+            "preferred_batch": "={{ $json.preferred_batch }}",
+            "source": "={{ $json.source }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "name ",
+              "displayName": "name ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone ",
+              "displayName": "phone ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "course ",
+              "displayName": "course ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "city",
+              "displayName": "city",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "preferred_batch",
+              "displayName": "preferred_batch",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "5557d7b4-7f88-4973-8d40-29211decc3d1",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "JHlgVb9P7Hu8aUaK",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email }}",
+        "subject": "=Welcome to our Course,{{ $('Webhook').item.json.course }}.",
+        "message": "=Hi {{ $('Webhook').item.json.name }},\n\nThank you for registering for {{ $('Webhook').item.json.course }}.\n\nYour preferred batch: {{ $('Webhook').item.json.preferred_batch }}\nCity: {{ $('Webhook').item.json.city }}\n\nWe will contact you soon with further details.\n\nRegards,\nTeam",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "68dea36e-5c34-4e02-a0f6-2abcd32138ef",
+      "name": "Send a message",
+      "webhookId": "0afb16ff-197c-4a87-addf-c484e391840a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qNtYtg3ubzf2vykz",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "name": "Usman Tariq",
+          "email": "usman.tariq@example.com",
+          "phone": "+923118889900",
+          "course": "Automation with n8n",
+          "city": "Lahore",
+          "preferred_batch": "Morning",
+          "source": "Friend"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "10ba77c9-ab4c-4fc2-a632-407860c5d911",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4558a5030662bc1714e4fde2af6bc1abd928a53d80ae46a5fb7f96c04d341f81"
+  },
+  "nodeGroups": [],
+  "id": "56NCHyzN8KnXhwRl",
+  "tags": []
+}
